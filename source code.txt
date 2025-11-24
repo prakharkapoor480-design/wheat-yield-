@@ -1,0 +1,42 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+years = np.arange(2015, 2026)
+max_yields = np.array([3177, 3258, 3402, 3443, 3532, 3531, 3456, 3559, 3539, 3559, 3540])
+
+temperature = np.array([15, 17, 20, 18, 21, 23, 26, 30, 29, 25, 22, 18])
+parasite = np.array([5, 7, 8, 5, 6, 9, 10, 12, 11, 8, 7, 5])
+fertilizer = np.array([30, 25, 35, 40, 30, 33, 37, 36, 32, 30, 34, 29])
+
+A, B, C = 0.50, 10, 0.25
+
+
+yield_monthly = A * temperature + B * fertilizer - C * parasite
+
+max_month = np.argmax(yield_monthly) + 1
+max_yield = yield_monthly[max_month - 1]
+
+print(f"Month with maximum modeled wheat yield (example year): {max_month}, Yield: {max_yield} kg/ha")
+
+# Month labels for the pie chart
+month_labels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+
+fig, axs = plt.subplots(1, 2, figsize=(14, 6))
+
+
+axs[0].bar(years, max_yields)
+axs[0].set_xlabel('Year')
+axs[0].set_ylabel('Max Wheat Yield (kg/ha)')
+axs[0].set_title('India Wheat Yield Maxima (2015-2025)')
+
+
+axs[1].pie(yield_monthly, labels=month_labels, autopct='%1.1f%%', startangle=90)
+axs[1].set_title('Monthly Modeled Wheat Yield Distribution (Example Year)')
+axs[1].axis('equal')  # Equal aspect ratio ensures pie chart is circular
+
+plt.tight_layout()
+plt.show()
+
+print(f"Month with maximum modeled wheat yield (example year): {max_month}")
+print(f"Maximum yield: {max_yield} kg/ha")
